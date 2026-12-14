@@ -1,0 +1,470 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Liqid · Maquette du site</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Liqid livre des vins, bières, softs et spiritueux artisanaux aux bars, restos, cavistes et épiceries fines de Marseille. Livraison sous 2 jours, à vélo cargo en centre-ville.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lilita+One&display=swap">
+<style>
+/* Mise en page : bandes pleine largeur comme le catalogue, contenu 1200px, une couleur par section. Une seule ambiance (crème), pas de mode sombre pour la maquette. */
+:root{
+  --rouge:#b51730; --creme:#fce4a8; --encre:#1d1d1b; --blanc:#ffffff;
+  --prune:#642739; --ambre:#f9b233; --sapin:#2c4a3d; --citron:#e4f66d;
+  --encre-douce:#5a5a55;
+  --f-m:"Cuanky","Lilita One",system-ui,sans-serif;
+  --f-t:"DX Lactos","Archivo Black",system-ui,sans-serif;
+  --f-x:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:max(20px,env(safe-area-inset-left,0px));
+  --gutr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--f-x);font-size:16px;line-height:1.55}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.g{padding-left:var(--gut);padding-right:var(--gutr)}
+.w{max-width:1200px;margin:0 auto}
+.m{font-family:var(--f-m);font-weight:400;line-height:.9;margin:0;text-wrap:balance}
+.t{font-family:var(--f-t);font-weight:400;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.lab{font-family:var(--f-t);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin:0}
+.sec{padding-block:80px}
+.h2{font-size:clamp(40px,6.4vw,84px)}
+.lead{font-size:18px;max-width:60ch;margin:18px 0 0}
+.btn{display:inline-block;font-family:var(--f-t);text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:15px 22px;background:var(--rouge);color:var(--creme);border:2px solid var(--rouge);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--encre);border-color:var(--encre);color:var(--creme)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.btn.s{background:transparent;color:inherit;border-color:currentColor}
+.btn.s:hover{background:var(--encre);color:var(--creme);border-color:var(--encre)}
+.more{font-family:var(--f-t);text-transform:uppercase;font-size:13px;letter-spacing:.06em;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+
+/* maquette */
+.proto{background:var(--encre);color:var(--creme);font-size:13px;text-align:center;padding:8px 20px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--creme);border-bottom:2px solid var(--encre)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--creme)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.nav .logo img{height:46px;width:auto}
+.menu{display:flex;gap:26px;align-items:center;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu a,.menu button{font-family:var(--f-t);text-transform:uppercase;font-size:13px;letter-spacing:.05em;text-decoration:none;background:none;border:0;color:var(--encre);cursor:pointer;padding:8px 0}
+.menu a:hover,.menu button:hover{color:var(--rouge)}
+.sub{display:none;position:absolute;top:100%;left:-18px;background:var(--blanc);border:2px solid var(--encre);list-style:none;margin:8px 0 0;padding:10px 18px;min-width:220px}
+.sub a{display:block;padding:7px 0}
+.menu li.open .sub{display:block}
+.burger{display:none;background:none;border:2px solid var(--encre);padding:8px 12px;font-family:var(--f-t);font-size:12px;text-transform:uppercase;cursor:pointer}
+
+/* hero */
+.hero{position:relative;height:min(86vh,760px);min-height:540px;overflow:hidden;background:var(--encre);color:var(--creme)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#1d1d1bd9 0%,#1d1d1b66 45%,#1d1d1b00 75%);pointer-events:none}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-block:48px}
+.hero .m{font-size:clamp(36px,min(5.2vw,8vh),84px);max-width:none}
+.hero .m span{display:block}
+@media (min-width:700px){.hero .m span{white-space:nowrap}}
+.hero p.sub2{font-size:clamp(16px,1.6vw,20px);max-width:52ch;margin:18px 0 26px}
+.dots{display:flex;gap:10px;margin-top:26px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--creme);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--creme)}
+.dots .lbl{font-size:12px;margin-left:8px;opacity:.85}
+
+/* livraison */
+.liv{background:var(--sapin);color:var(--citron);overflow:hidden}
+.liv .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+.liv .txt{color:var(--creme)}
+.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:34px 0}
+.args div{border-top:2px solid var(--citron);padding-top:14px}
+.args b{display:block;font-family:var(--f-t);text-transform:uppercase;color:var(--citron);font-weight:400;font-size:17px;margin-bottom:6px}
+.args span{color:var(--creme);font-size:15px}
+.road{position:relative;margin-top:22px;border-bottom:3px solid var(--citron);height:clamp(76px,8vw,116px)}
+.road .picto{position:absolute;bottom:-2px;left:0;height:100%;width:auto;animation:roule 7s linear infinite}
+@keyframes roule{0%{left:0;transform:translateX(0);opacity:0}6%{opacity:1}88%{opacity:1}100%{left:100%;transform:translateX(-100%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.road .picto{animation:none}}
+.liv .velo{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--citron)}
+
+/* cibles */
+.cib{background:var(--blanc)}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.cible img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cible h3{font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:20px;color:var(--rouge);margin:16px 0 8px}
+.cible p{margin:0;font-size:15px}
+
+/* offre */
+.off .cards4{gap:0}
+.oc{position:relative;display:flex;flex-direction:column;text-decoration:none;min-width:0}
+.oc .ph{aspect-ratio:4/5;overflow:hidden}
+.oc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.oc:hover .ph img{transform:scale(1.04)}
+.oc .band{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px}
+.oc .band .m{font-size:clamp(34px,3.4vw,50px)}
+.oc .band p{margin:0;font-size:15px;flex:1}
+@media (prefers-reduced-motion:reduce){.oc .ph img{transition:none}}
+
+/* producteurs */
+.prod{background:var(--blanc)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-top:40px}
+.pc{scroll-snap-align:start;background:var(--creme);display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pc .bd{background:var(--rouge);color:var(--blanc);padding:10px 14px}
+.pc .bd h3{margin:0;font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:17px}
+.pc .bd p{margin:2px 0 0;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.pc .aime{margin:0;padding:14px;font-family:var(--f-m);color:var(--rouge);font-size:21px;line-height:1.05;flex:1}
+.pc a.more{margin:0 14px 16px;align-self:flex-start;font-size:12px}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+
+/* clients */
+.cli{background:var(--creme);border-top:2px solid var(--encre)}
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.logos div{border:2px solid var(--encre);height:110px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-t);text-transform:uppercase;font-size:15px;padding:10px;background:var(--blanc)}
+.logos div.tbd{border-style:dashed;border-color:var(--rouge);color:var(--rouge);background:transparent;font-size:12px}
+.logos div{height:140px;padding:14px}
+.logos img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.logos a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+
+/* gars */
+.gars{background:var(--rouge);color:var(--creme)}
+.gars .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:center}
+.vid{position:relative;aspect-ratio:9/16;background:var(--encre);border:3px solid var(--creme)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.ct{border:2px solid var(--creme);padding:18px;display:flex;flex-direction:column;gap:10px}
+.ct h3{margin:0;font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:20px}
+.ct p{margin:0;font-size:14px}
+.ct .btn{background:var(--creme);color:var(--rouge);border-color:var(--creme);align-self:flex-start;font-size:13px;padding:11px 16px}
+
+/* formulaire */
+.form{background:var(--creme)}
+.form .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.form .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-family:var(--f-t);text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+input,select{font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--encre);background:var(--blanc);color:var(--encre);border-radius:0;width:100%}
+.chk{flex-direction:row;align-items:flex-start;gap:10px;font-size:14px}
+.chk input{width:20px;height:20px;padding:0;flex:none;margin-top:2px}
+.err{color:var(--rouge);font-size:13px;min-height:0}
+.ok{grid-column:1/-1;background:var(--sapin);color:var(--citron);padding:20px;font-family:var(--f-t);text-transform:uppercase}
+
+/* blog */
+.blog{background:var(--blanc)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.post .lab{color:var(--rouge);margin-top:14px}
+.post h3{font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:19px;line-height:1.15;margin:8px 0}
+.post p{margin:0;font-size:15px}
+
+
+/* bouton sticker (D.A. Liqid) */
+.prix{padding-block:34px;background:var(--creme)}
+.sticker{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;text-decoration:none;background:var(--ambre);color:var(--encre);border:3px solid var(--encre);box-shadow:6px 6px 0 var(--encre);padding:14px 22px;transform:rotate(-1.2deg);transition:transform .15s,box-shadow .15s}
+.sticker .q{font-family:var(--f-m);font-size:clamp(28px,3vw,40px);line-height:1;color:var(--rouge)}
+.sticker .a{font-family:var(--f-t);text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.sticker .a b{font-weight:400;border-bottom:2px solid currentColor}
+.sticker:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:9px 9px 0 var(--encre)}
+.sticker:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--encre)}
+@media (prefers-reduced-motion:reduce){.sticker{transition:none}}
+/* bonhommes */
+.perso{display:block;height:auto;pointer-events:none}
+.form .titre{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.form .titre .perso{width:clamp(70px,9vw,120px);margin-bottom:-6px}
+.gars .grid>div:last-child{position:relative}
+.gars .perso{position:absolute;right:0;top:-10px;width:clamp(90px,11vw,150px)}
+@media (max-width:760px){.gars .perso{position:static;width:90px;margin:0 0 10px auto}}
+.ok{display:flex;align-items:center;gap:18px}
+.ok img{width:70px;height:auto;flex:none}
+
+/* footer */
+footer{background:var(--encre);color:var(--creme);position:relative;overflow:hidden}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:64px 40px}
+footer h4{margin:0 0 12px;font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:13px;color:var(--citron);letter-spacing:.06em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--citron)}
+.evin{border-top:1px solid #fce4a855;padding-block:22px;font-weight:700;font-size:15px}
+.credit{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid #fce4a833;padding-block:16px 26px;font-size:13px;color:#fce4a8b3}
+.credit a b{color:var(--citron);font-family:var(--f-m);font-weight:400;font-size:17px;letter-spacing:.02em}
+.credit a:hover b{text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{border:2px solid var(--creme);width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.soc a:hover{border-color:var(--citron)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+
+/* gate */
+.gate{position:fixed;inset:0;z-index:50;background:#1d1d1be6;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate .box{background:var(--creme);max-width:440px;width:100%;padding:36px 30px;text-align:center;border:3px solid var(--rouge)}
+.gate .m{color:var(--rouge);font-size:44px}
+.gate .acts{display:flex;flex-direction:column;gap:10px;margin:26px 0 18px}
+.gate small{font-size:12px;display:block}
+.gate[hidden]{display:none}
+
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--creme);flex-direction:column;align-items:flex-start;gap:4px;padding:14px var(--gutr) 20px var(--gut);border-bottom:2px solid var(--encre)}
+  .menu.show{display:flex}
+  .sub{position:static;border:0;padding:0 0 0 14px;margin:0;background:transparent;display:block}
+  .burger{display:block}
+  .nav .cta{display:none}
+  .cards4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .liv .grid,.gars .grid,.form .grid{grid-template-columns:minmax(0,1fr)}
+  .liv .velo{aspect-ratio:4/3}
+  .gars .vid{max-width:340px}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .posts{grid-template-columns:minmax(0,1fr)}
+  footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .sec{padding-block:56px}
+  .args{grid-template-columns:minmax(0,1fr)}
+  .contacts{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards4.cibles{grid-template-columns:minmax(0,1fr)}
+  .cible img{aspect-ratio:4/3}
+  footer .grid{grid-template-columns:minmax(0,1fr)}
+  .nav .logo img{height:38px}
+  .oc .band{padding:14px}
+  .oc .band .m{font-size:clamp(24px,7vw,34px)}
+}
+</style>
+
+<div class="proto">Maquette Babines · textes du doc de contenu, polices de remplacement, photos provisoires pour les producteurs</div>
+
+<header class="top">
+  <div class="g"><div class="w nav">
+    <a class="logo" href="#top" aria-label="Liqid, accueil"><img src="assets/img/logo-rouge.png" alt="Liqid, Local Quality Distrib."></a>
+    <ul class="menu" id="menu">
+      <li id="offre"><button type="button" aria-expanded="false" aria-controls="sub-offre" id="offre-btn">L'offre ▾</button>
+        <ul class="sub" id="sub-offre"><li><a href="offre.html#tout">Toute l'offre</a></li><li><a href="offre.html#vins">Vins</a></li><li><a href="offre.html#bieres">Bières</a></li><li><a href="offre.html#softs">Softs</a></li><li><a href="offre.html#spiritueux">Spiritueux</a></li></ul></li>
+      <li><a href="producteurs.html">Nos producteurs</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="gars.html">Les gars de Liqid</a></li>
+      <li><a href="#tournee">La tournée</a></li>
+    </ul>
+    <a class="btn cta" href="#catalogue">Catalogue</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div></div>
+</header>
+
+<main id="top">
+<!-- 1. HERO -->
+<section class="hero" aria-label="Liqid en images">
+  <div class="slide on"><video id="v-astrado" poster="assets/img/hero-paysage-poster.jpg" data-paysage="assets/video/hero-paysage.mp4" data-portrait="assets/video/astrado.mp4" data-poster-portrait="assets/img/astrado-poster.jpg" muted loop playsinline autoplay aria-label="L'univers Liqid : un carton Astrado livré, une bouteille dans un caddie, les bières Salcetum au frais, un carton de Sab's ouvert, un Pinot sur une chaise"></video></div>
+  <div class="slide"><img src="assets/img/nans-cartons.jpg" alt="Livraison de cartons Liqid devant un bar" style="object-position:50% 35%"></div>
+  <div class="in g"><div class="w">
+    <h1 class="m"><span>DES PÉPiTES SUR TA CARTE.</span> <span>PAS DES CARTONS DANS TA CAVE.</span></h1>
+    <p class="sub2">Liqid livre des vins, bières, softs et spiritueux artisanaux aux bars, restos, cavistes et épiceries fines de Marseille et alentours.</p>
+    <a class="btn" href="#catalogue">Recevoir le catalogue</a>
+    <div class="dots" role="group" aria-label="Choisir une image"><button type="button" class="on" aria-label="Vidéo Astrado"></button><button type="button" aria-label="Photo livraison"></button></div>
+  </div></div>
+</section>
+
+<!-- 2. LIVRAISON -->
+<section class="liv sec" id="livraison">
+  <div class="g"><div class="w grid">
+    <div>
+      <p class="lab">Livraison</p>
+      <div class="road" aria-hidden="true"><img class="picto" src="assets/img/mascotte-velo-citron.png" alt="" width="571" height="599"></div>
+      <h2 class="m h2" style="margin-top:18px">LiVRÉ À VÉLO, MÊME AU FiN FOND DU PANiER.</h2>
+      <p class="lead txt">Ta cave déborde de cartons mais il te manque toujours LA bouteille ? Chez Liqid, tu panaches comme tu veux entre tous nos domaines, et on livre sous 2 jours. En vélo cargo dans le centre-ville avec Agilenville, en camion autour de Marseille.</p>
+      <div class="args">
+        <div><b>Sous 2 jours</b><span>Marseille et alentours</span></div>
+        <div><b>Vélo cargo</b><span>Le centre-ville, là où les camions coincent</span></div>
+        <div><b>Petites quantités</b><span>Vins, bières et fûts panachés dans la même commande</span></div>
+      </div>
+      <a class="more" href="livraison.html" style="color:var(--citron)">Comment on livre →</a>
+    </div>
+    <img class="velo" src="assets/img/velo-agilenville.jpg" alt="Un livreur Agilenville en vélo cargo dans Marseille" loading="lazy">
+  </div></div>
+</section>
+
+<!-- 3. CIBLES -->
+<section class="cib sec">
+  <div class="g"><div class="w">
+    <p class="lab" style="color:var(--rouge)">À qui on s'adresse</p>
+    <h2 class="m h2" style="color:var(--rouge);margin-top:14px">TON COMPTOiR, NOTRE MÉTiER.</h2>
+    <div class="cards4 cibles">
+      <article class="cible"><img src="assets/img/bar-verres-figure.jpg" alt="Serveur de Figure, des verres à vin plein les mains" loading="lazy" style="object-position:50% 42%"><h3>Les bars</h3><p>Des bières de brasseries indépendantes, des softs qui changent du cola et des spiritueux pour tes cocktails.</p></article>
+      <article class="cible"><img src="assets/img/resto-table.jpg" alt="Table de restaurant avec une bouteille" loading="lazy"><h3>Les restos</h3><p>Une sélection de vins signée Nans, sommelier chez Figures. Des domaines indépendants, une vraie sensibilité pour les vins vivants et les vignerons qui travaillent bien.</p></article>
+      <article class="cible"><img src="assets/img/cave-pepie.jpg" alt="Devanture de la cave à vins Pépie, le caviste sur le pas de la porte" loading="lazy" style="object-position:50% 45%"><h3>Les cavistes</h3><p>Des pépites de petits domaines qu'on ne trouve pas partout, à panacher librement.</p></article>
+      <article class="cible"><img src="assets/img/sabs-main.jpg" alt="Une main posée sur une bouteille de liqueur d'abricot Sab's" loading="lazy" style="object-position:50% 40%"><h3>Les épiceries fines</h3><p>Des softs, des liqueurs et des bulles artisanales qui ont toute leur place en rayon.</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4. OFFRE -->
+<section class="off" id="offre-sec">
+  <div class="g sec" style="padding-bottom:40px"><div class="w">
+    <p class="lab" style="color:var(--rouge)">L'offre</p>
+    <h2 class="m h2" style="color:var(--rouge);margin-top:14px">CE QU'ON MET DANS LE CARTON.</h2>
+  </div></div>
+  <div class="cards4">
+    <a class="oc" href="offre.html#vins" style="background:var(--prune);color:var(--creme)"><div class="ph"><img src="assets/img/vin-mer.jpg" alt="" loading="lazy"></div><div class="band"><p class="m">LES ViNS</p><p>Des domaines indépendants, des terroirs de caractère et des cuvées sélectionnées avec soin, du Luberon au Larzac.</p><span class="more">Voir les cuvées →</span></div></a>
+    <a class="oc" href="offre.html#bieres" style="background:var(--ambre);color:var(--encre)"><div class="ph"><img src="assets/img/bieres-mer.jpg" alt="" loading="lazy"></div><div class="band"><p class="m">LES BiÈRES</p><p>Des brasseries indépendantes du coin, des bières qui ont du caractère, en bouteille comme en fût.</p><span class="more">Voir les bières →</span></div></a>
+    <a class="oc" href="offre.html#softs" style="background:var(--blanc);color:var(--rouge)"><div class="ph"><img src="assets/img/soft-mer.jpg" alt="" loading="lazy"></div><div class="band"><p class="m">LES SOFTS</p><p style="color:var(--encre)">Ginger beer, tonic, cola provençal, et plein d'autres pépites sans alcool.</p><span class="more">Voir les softs →</span></div></a>
+    <a class="oc" href="offre.html#spiritueux" style="background:var(--rouge);color:var(--creme)"><div class="ph"><img src="assets/img/spiritueux-mer.jpg" alt="" loading="lazy"></div><div class="band"><p class="m">SPiRiTUEUX</p><p>Liqueurs, bitters et spiritueux pour des cocktails pas comme les autres.</p><span class="more">Voir les spiritueux →</span></div></a>
+  </div>
+  <div class="g prix"><div class="w"><a class="sticker" href="#catalogue"><span class="q">LES PRiX ?</span><span class="a">Dans le catalogue. <b>Je le reçois →</b></span></a></div></div>
+</section>
+
+<!-- 5. PRODUCTEURS -->
+<section class="prod sec" id="producteurs">
+  <div class="g"><div class="w">
+    <div class="rail-head">
+      <div><p class="lab" style="color:var(--rouge)">Nos producteurs</p><h2 class="m h2" style="color:var(--rouge);margin-top:14px">LES GENS DERRiÈRE LES PÉPiTES LiQiD.</h2></div>
+      <a class="btn s" href="producteurs.html" style="color:var(--rouge)">Tous nos producteurs</a>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Producteurs, faire défiler">
+      <article class="pc"><img src="assets/img/rose-nappe.jpg" alt="" loading="lazy"><div class="bd"><h3>Domaine Astrado</h3><p>Vins · Luberon</p></div><p class="aime">Chez Liqid on aime Astrado pour sa fraîcheur omniprésente.</p><a class="more" href="producteurs.html#astrado">Découvrir →</a></article>
+      <article class="pc"><img src="assets/img/bouteille-bois.jpg" alt="Une bouteille du Domaine La Providence" loading="lazy"><div class="bd"><h3>La Providence</h3><p>Vins · Coteaux d'Aix</p></div><p class="aime">Pour le côté déjanté de son vigneron, et son terroir de safre.</p><a class="more" href="producteurs.html#la-providence">Découvrir →</a></article>
+      <article class="pc"><img src="assets/img/vin-ciel.jpg" alt="Une bouteille de Hissez O, de La Réserve d'O, levée vers le ciel" loading="lazy"><div class="bd"><h3>La Réserve d'O</h3><p>Vins · Terrasses du Larzac</p></div><p class="aime">Pour sa lecture nouvelle et fine d'une appellation encore méconnue.</p><a class="more" href="producteurs.html#la-reserve-d-o">Découvrir →</a></article>
+      <article class="pc"><img src="assets/img/brasserie-sulauze.jpg" alt="" loading="lazy"><div class="bd"><h3>Brasserie Sulauze</h3><p>Bières et softs · Miramas</p></div><p class="aime">Pour ses bières brassées dans une ancienne bergerie, entre moutons, vignes et oliviers.</p><a class="more" href="producteurs.html#sulauze">Découvrir →</a></article>
+      <article class="pc"><img src="assets/img/bieres-bras.jpg" alt="" loading="lazy"><div class="bd"><h3>Salcetum</h3><p>Bières · Côte Bleue</p></div><p class="aime">Parce que c'est la bière de la Côte Bleue, de la cuve au comptoir.</p><a class="more" href="producteurs.html#salcetum">Découvrir →</a></article>
+      <article class="pc"><img src="assets/img/daussan-jus.jpg" alt="Jus de poire, nectar d'abricot et jus de pomme Mas Daussan sur une palette" loading="lazy"><div class="bd"><h3>Mas Daussan</h3><p>Softs · Arles</p></div><p class="aime">Parce que des fois, une pause s'impose : du fruit, du fruit et encore du fruit.</p><a class="more" href="producteurs.html#mas-daussan">Découvrir →</a></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- 6. CLIENTS -->
+<section class="cli sec">
+  <div class="g"><div class="w">
+    <p class="lab" style="color:var(--rouge)">Ils nous font confiance</p>
+    <h2 class="m h2" style="color:var(--rouge);margin-top:14px">iLS ONT CHOiSi LEURS PÉPiTES. ON LES APPROViSiONNE.</h2>
+    <div class="logos"><div style="background:#f2ece6"><a href="https://www.instagram.com/figuremarseille/" target="_blank" rel="noopener"><img src="assets/img/clients/figure.png" alt="Figure" loading="lazy"></a></div><div style="background:#fbf8e7"><img src="assets/img/clients/babines-de-mars.png" alt="Les Babines de Mars" loading="lazy"></div><div style="background:#ffffff"><img src="assets/img/clients/bibine-club.png" alt="Bibine Club" loading="lazy"></div><div style="background:#ffffff"><img src="assets/img/clients/pepie.png" alt="Pépie, cave sans filtre" loading="lazy"></div><div style="background:#ffffff"><img src="assets/img/clients/localino.png" alt="Localino al mare" loading="lazy"></div></div>
+  </div></div>
+</section>
+
+<!-- 7. LES GARS -->
+<section class="gars sec" id="gars">
+  <div class="g"><div class="w grid">
+    <div class="vid"><video id="v-pres" src="assets/video/presentation.mp4" poster="assets/img/presentation-poster.jpg" controls playsinline preload="none" aria-label="Vidéo de présentation des associés de Liqid"></video></div>
+    <div>
+      <img class="perso" src="assets/img/perso/perso-manteau-creme.png" alt="" width="447" height="560">
+      <p class="lab">Les gars de Liqid</p>
+      <h2 class="m h2" style="margin-top:14px;padding-right:clamp(0px,11vw,160px)">DES GENS DU MÉTiER, POUR LES GENS DU MÉTiER.</h2>
+      <p class="lead">Un brasseur, un sommelier et un pro du vin. On connaît tes contraintes parce que ce sont les nôtres.</p>
+      <div class="contacts">
+        <div class="ct"><h3>Nans</h3><p>Commercial Marseille · nans@liqid-service.com</p><a class="btn" href="tel:+33668294745">Appeler Nans</a></div>
+      </div>
+      <p style="margin-top:26px"><a class="more" href="gars.html">Rencontrer les gars →</a></p>
+    </div>
+  </div></div>
+</section>
+
+<!-- 8. FORMULAIRE -->
+<section class="form sec" id="catalogue">
+  <div class="g"><div class="w grid">
+    <div class="ph"><img src="assets/img/rose-nappe-2.jpg" alt="Bouteille de rosé sur une table nappée au bord de la mer" loading="lazy"></div>
+    <div>
+      <div class="titre"><div><p class="lab" style="color:var(--rouge)">Le catalogue</p>
+      <h2 class="m h2" style="color:var(--rouge);margin-top:14px">REÇOiS NOTRE CATALOGUE.</h2></div><img class="perso" src="assets/img/perso/perso-cartons.png" alt="" width="266" height="560"></div>
+      <p class="lead">Toutes nos pépites, nos prix pros et les nouveautés, direct dans ta boîte mail.</p>
+      <form id="cat-form" novalidate>
+        <div class="f full"><label for="etab">Nom de ton établissement *</label><input id="etab" name="etab" autocomplete="organization" placeholder="Bar Figures"></div>
+        <div class="f"><label for="type">Tu es *</label><select id="type" name="type"><option value="">Choisis</option><option>Bar</option><option>Restaurant</option><option>Caviste</option><option>Épicerie fine</option><option>Événement</option><option>Autre</option></select></div>
+        <div class="f"><label for="siret">N° SIRET *</label><input id="siret" name="siret" inputmode="numeric" placeholder="14 chiffres"></div>
+        <div class="f"><label for="nom">Prénom et nom *</label><input id="nom" name="nom" autocomplete="name"></div>
+        <div class="f"><label for="tel">Téléphone *</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="f full"><label for="mail">E-mail *</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
+        <div class="f full"><label for="ville">Ville ou arrondissement</label><input id="ville" name="ville"></div>
+        <div class="f full"><label for="connu">Tu nous as connus comment ?</label><select id="connu" name="connu"><option value="">Choisis</option><option>Bouche-à-oreille</option><option>Instagram</option><option>Un client Liqid</option><option>Google</option><option>Autre</option></select></div>
+        <div class="f full chk"><input id="rgpd" name="rgpd" type="checkbox"><label for="rgpd" style="font-family:var(--f-x);text-transform:none;font-size:14px;letter-spacing:0">J'accepte la politique de confidentialité *</label></div>
+        <p class="err full" id="err" role="alert" style="grid-column:1/-1;margin:0"></p>
+        <div class="f full"><button class="btn" type="submit" style="justify-self:start;align-self:flex-start">Je veux le catalogue</button></div>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- 9. LA TOURNEE -->
+<section class="blog sec" id="tournee">
+  <div class="g"><div class="w">
+    <div class="rail-head"><div><p class="lab" style="color:var(--rouge)">Le blog</p><h2 class="m h2" style="color:var(--rouge);margin-top:14px">LA TOURNÉE.</h2></div><a class="btn s" href="#tournee" style="color:var(--rouge)">Tous les articles</a></div>
+    <div class="posts">
+      <article class="post"><img src="assets/img/vin-mer.jpg" alt="" loading="lazy"><p class="lab">La Source</p><h3>Chez Astrado, la fraîcheur vient d'en haut</h3><p>Portrait d'un domaine du Luberon et de ses vignes en altitude.</p></article>
+      <article class="post"><img src="assets/img/cave-cartons.jpg" alt="" loading="lazy"><p class="lab">Le guide</p><h3>Distributeur de boissons à Marseille : 5 questions à te poser</h3><p>Minimum, délais, centre-ville, sélection, interlocuteur.</p></article>
+      <article class="post"><img src="assets/img/soft-mer.jpg" alt="" loading="lazy"><p class="lab">Le verdict de Nans</p><h3>5 softs artisanaux pour changer ta carte</h3><p>Limonades, cola, ginger beer provençaux et jus de Mas Daussan.</p></article>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="g"><div class="w grid">
+    <div>
+      <img src="assets/img/logo-blanc.png" alt="Liqid" style="height:60px;width:auto">
+      <p style="margin:16px 0 0;font-family:var(--f-m);font-size:24px;color:var(--ambre)">DE LA SOURCE AU COMPTOiR.</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/liqid.distrib/" aria-label="Instagram de Liqid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1zM12 2C9.3 2 8.9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg></a>
+        <a href="#" aria-label="Facebook de Liqid (lien à fournir)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>L'offre</h4><ul><li><a href="offre.html#vins">Vins</a></li><li><a href="offre.html#bieres">Bières</a></li><li><a href="offre.html#softs">Softs</a></li><li><a href="offre.html#spiritueux">Spiritueux</a></li><li><a href="producteurs.html">Nos producteurs</a></li></ul></div>
+    <div><h4>Liqid</h4><ul><li><a href="livraison.html">Livraison</a></li><li><a href="gars.html">Les gars de Liqid</a></li><li><a href="#tournee">La tournée</a></li><li><a href="#livraison">FAQ</a></li><li><button type="button" id="show-gate" style="background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer;text-decoration:underline">Voir le filtre +18 ans</button></li></ul></div>
+    <div><h4>Contact</h4><ul><li>nans@liqid-service.com</li><li><a href="#">Mentions légales</a></li><li><a href="#">Confidentialité</a></li></ul></div>
+  </div>
+  <div class="w"><p class="evin">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <div class="credit"><span>© 2026 Liqid · Local Quality Distrib'</span><a href="https://www.instagram.com/babines.agency/" target="_blank" rel="noopener">Site imaginé et créé par <b>Babines</b></a></div></div></div>
+</footer>
+
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-q">
+  <div class="box">
+    <img src="assets/img/logo-rouge.png" alt="Liqid" style="height:54px;width:auto;margin:0 auto 18px">
+    <p class="m" id="gate-q">T'AS L'ÂGE D'ÊTRE AU COMPTOiR ?</p>
+    <div class="acts"><button class="btn" type="button" id="gate-yes">Oui, je suis majeur</button><button class="btn s" type="button" id="gate-no" style="color:var(--rouge)">Non, je repasse plus tard</button></div>
+    <small>L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</small>
+  </div>
+</div>
+
+<script>
+(function(){
+  // carrousel
+  var slides=[].slice.call(document.querySelectorAll('.slide')), dots=[].slice.call(document.querySelectorAll('.dots button')), i=0, timer=null;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n){slides[i].classList.remove('on');if(dots[i])dots[i].classList.remove('on');i=n;slides[i].classList.add('on');if(dots[i])dots[i].classList.add('on');}
+  function start(){if(reduce)return;stop();timer=setInterval(function(){go((i+1)%slides.length)},7000);}
+  function stop(){if(timer)clearInterval(timer);}
+  dots.forEach(function(d,n){d.addEventListener('click',function(){go(n);start();});});
+  // vidéo d'ouverture : montage paysage HD sur ordi et tablette, vidéo verticale Astrado sur téléphone
+  var v=document.getElementById('v-astrado');
+  var portrait=window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+  if(portrait){v.poster=v.getAttribute('data-poster-portrait');v.src=v.getAttribute('data-portrait');}
+  else{
+    v.src=v.getAttribute('data-paysage');
+    // le montage contient déjà toutes les images : pas de carrousel, pas de points
+    slides.slice(1).forEach(function(el){el.parentNode.removeChild(el);});
+    var dw=document.querySelector('.dots'); if(dw) dw.parentNode.removeChild(dw);
+    slides=slides.slice(0,1); dots=[];
+  }
+  if(reduce){v.removeAttribute('autoplay');v.pause();}
+  if(portrait) start();
+  // menu
+  var b=document.getElementById('burger'),menu=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=menu.classList.toggle('show');b.setAttribute('aria-expanded',o);});
+  var ob=document.getElementById('offre-btn'),ol=document.getElementById('offre');
+  ob.addEventListener('click',function(e){e.stopPropagation();var o=ol.classList.toggle('open');ob.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(){ol.classList.remove('open');ob.setAttribute('aria-expanded','false');});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('show');b.setAttribute('aria-expanded','false');}});
+  // gate (démo)
+  var g=document.getElementById('gate');
+  document.getElementById('show-gate').addEventListener('click',function(){g.hidden=false;document.getElementById('gate-yes').focus();});
+  document.getElementById('gate-yes').addEventListener('click',function(){g.hidden=true;});
+  document.getElementById('gate-no').addEventListener('click',function(){g.querySelector('small').textContent='Repasse quand tu auras 18 ans. En attendant, les softs sont pour toi !';});
+  // formulaire (maquette : aucun envoi)
+  var f=document.getElementById('cat-form'),err=document.getElementById('err');
+  f.addEventListener('input',function(){err.textContent='';});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var miss=[];
+    [['etab','le nom de ton établissement'],['type','ton type d\'établissement'],['nom','ton nom'],['tel','ton téléphone'],['mail','ton e-mail']].forEach(function(x){if(!document.getElementById(x[0]).value.trim())miss.push(x[1]);});
+    var s=document.getElementById('siret').value.replace(/\s/g,'');
+    if(!/^\d{14}$/.test(s))miss.push('un SIRET à 14 chiffres');
+    if(!document.getElementById('rgpd').checked)miss.push('ton accord sur la politique de confidentialité');
+    if(miss.length){err.textContent='Il manque '+miss.join(', ')+'.';return;}
+    f.innerHTML='<p class="ok"><img src="assets/img/perso/perso-verre.png" alt=""><span>C\'est reçu ! Nans te recontacte très vite avec le catalogue.</span></p>';
+  });
+})();
+</script>
+
+</body></html>

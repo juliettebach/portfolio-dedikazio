@@ -1,0 +1,369 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+.phead{background:var(--creme);border-bottom:2px solid var(--encre)}
+.phead .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding-block:64px 0}
+.phead .m{font-size:clamp(44px,6.4vw,92px);color:var(--rouge);margin-top:14px}
+.phead .lead{margin-bottom:56px}
+.phead .perso{width:clamp(120px,16vw,220px);margin-bottom:-2px}
+@media (max-width:700px){.phead .w{grid-template-columns:1fr}.phead .perso{width:120px;justify-self:end;margin-top:-30px}}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 36px}
+.chip{font-family:var(--f-t);text-transform:uppercase;font-size:13px;letter-spacing:.05em;padding:10px 16px;border:2px solid var(--encre);background:var(--blanc);color:var(--encre);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--encre);color:var(--creme)}
+.murp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pcard{background:var(--blanc);border:2px solid var(--encre);display:flex;flex-direction:column;scroll-margin-top:110px;min-width:0}
+.pcard .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--encre)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover .ph img{transform:scale(1.04)}
+.pcard .tag{position:absolute;left:12px;top:12px;background:var(--creme);border:2px solid var(--encre);font-family:var(--f-t);text-transform:uppercase;font-size:11px;letter-spacing:.06em;padding:5px 8px}
+.pcard .bottles{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px;background:linear-gradient(to top,#1d1d1bcc,#1d1d1b00);transform:translateY(100%);transition:transform .35s}
+.pcard:hover .bottles,.pcard:focus-within .bottles{transform:none}
+.pcard .bottles img{width:44px;height:66px;object-fit:cover;border:2px solid var(--creme);background:var(--creme);transform:none!important}
+.pcard .bd{padding:18px 18px 0}
+.pcard .reg{font-family:var(--f-t);text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--sapin);margin:0}
+.pcard h2{font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:22px;margin:6px 0 0;color:var(--encre)}
+.pcard .aime{font-family:var(--f-m);color:var(--rouge);font-size:24px;line-height:1.02;margin:14px 0 0}
+.pcard .aime small{display:block;font-family:var(--f-t);font-size:11px;letter-spacing:.06em;color:var(--encre);margin-bottom:6px}
+.pcard .links{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:auto;padding:18px;border-top:2px solid var(--encre);margin-top:18px}
+.pcard .links a{font-family:var(--f-t);text-transform:uppercase;font-size:12px;letter-spacing:.05em;text-decoration:none;border-bottom:2px solid currentColor}
+.pcard .links a.cuv{margin-left:auto;color:var(--rouge)}
+.pcard.petit .ph{display:none}
+@media (hover:none){.pcard .bottles{transform:none}}
+@media (prefers-reduced-motion:reduce){.pcard .bottles,.pcard .ph img{transition:none}}
+@media (max-width:1000px){.murp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.murp{grid-template-columns:1fr}}
+.sud{background:var(--sapin);color:var(--creme)}
+.sud .m{color:var(--citron);font-size:clamp(34px,4.6vw,64px)}
+</style></head><body>
+<title>Nos producteurs · Liqid, distributeur de boissons artisanales à Marseille</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Les vignerons, brasseurs et distillateurs indépendants que Liqid livre aux bars, restos et cavistes de Marseille, et pourquoi on les aime.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lilita+One&display=swap">
+<style>
+/* Mise en page : bandes pleine largeur comme le catalogue, contenu 1200px, une couleur par section. Une seule ambiance (crème), pas de mode sombre pour la maquette. */
+:root{
+  --rouge:#b51730; --creme:#fce4a8; --encre:#1d1d1b; --blanc:#ffffff;
+  --prune:#642739; --ambre:#f9b233; --sapin:#2c4a3d; --citron:#e4f66d;
+  --encre-douce:#5a5a55;
+  --f-m:"Cuanky","Lilita One",system-ui,sans-serif;
+  --f-t:"DX Lactos","Archivo Black",system-ui,sans-serif;
+  --f-x:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:max(20px,env(safe-area-inset-left,0px));
+  --gutr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--f-x);font-size:16px;line-height:1.55}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.g{padding-left:var(--gut);padding-right:var(--gutr)}
+.w{max-width:1200px;margin:0 auto}
+.m{font-family:var(--f-m);font-weight:400;line-height:.9;margin:0;text-wrap:balance}
+.t{font-family:var(--f-t);font-weight:400;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.lab{font-family:var(--f-t);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin:0}
+.sec{padding-block:80px}
+.h2{font-size:clamp(40px,6.4vw,84px)}
+.lead{font-size:18px;max-width:60ch;margin:18px 0 0}
+.btn{display:inline-block;font-family:var(--f-t);text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:15px 22px;background:var(--rouge);color:var(--creme);border:2px solid var(--rouge);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--encre);border-color:var(--encre);color:var(--creme)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.btn.s{background:transparent;color:inherit;border-color:currentColor}
+.btn.s:hover{background:var(--encre);color:var(--creme);border-color:var(--encre)}
+.more{font-family:var(--f-t);text-transform:uppercase;font-size:13px;letter-spacing:.06em;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+
+/* maquette */
+.proto{background:var(--encre);color:var(--creme);font-size:13px;text-align:center;padding:8px 20px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--creme);border-bottom:2px solid var(--encre)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--creme)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.nav .logo img{height:46px;width:auto}
+.menu{display:flex;gap:26px;align-items:center;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu a,.menu button{font-family:var(--f-t);text-transform:uppercase;font-size:13px;letter-spacing:.05em;text-decoration:none;background:none;border:0;color:var(--encre);cursor:pointer;padding:8px 0}
+.menu a:hover,.menu button:hover{color:var(--rouge)}
+.sub{display:none;position:absolute;top:100%;left:-18px;background:var(--blanc);border:2px solid var(--encre);list-style:none;margin:8px 0 0;padding:10px 18px;min-width:220px}
+.sub a{display:block;padding:7px 0}
+.menu li.open .sub{display:block}
+.burger{display:none;background:none;border:2px solid var(--encre);padding:8px 12px;font-family:var(--f-t);font-size:12px;text-transform:uppercase;cursor:pointer}
+
+/* hero */
+.hero{position:relative;height:min(86vh,760px);min-height:540px;overflow:hidden;background:var(--encre);color:var(--creme)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#1d1d1bd9 0%,#1d1d1b66 45%,#1d1d1b00 75%);pointer-events:none}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-block:48px}
+.hero .m{font-size:clamp(36px,min(5.2vw,8vh),84px);max-width:none}
+.hero .m span{display:block}
+@media (min-width:700px){.hero .m span{white-space:nowrap}}
+.hero p.sub2{font-size:clamp(16px,1.6vw,20px);max-width:52ch;margin:18px 0 26px}
+.dots{display:flex;gap:10px;margin-top:26px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--creme);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--creme)}
+.dots .lbl{font-size:12px;margin-left:8px;opacity:.85}
+
+/* livraison */
+.liv{background:var(--sapin);color:var(--citron);overflow:hidden}
+.liv .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+.liv .txt{color:var(--creme)}
+.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:34px 0}
+.args div{border-top:2px solid var(--citron);padding-top:14px}
+.args b{display:block;font-family:var(--f-t);text-transform:uppercase;color:var(--citron);font-weight:400;font-size:17px;margin-bottom:6px}
+.args span{color:var(--creme);font-size:15px}
+.road{position:relative;margin-top:22px;border-bottom:3px solid var(--citron);height:clamp(76px,8vw,116px)}
+.road .picto{position:absolute;bottom:-2px;left:0;height:100%;width:auto;animation:roule 7s linear infinite}
+@keyframes roule{0%{left:0;transform:translateX(0);opacity:0}6%{opacity:1}88%{opacity:1}100%{left:100%;transform:translateX(-100%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.road .picto{animation:none}}
+.liv .velo{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--citron)}
+
+/* cibles */
+.cib{background:var(--blanc)}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.cible img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cible h3{font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:20px;color:var(--rouge);margin:16px 0 8px}
+.cible p{margin:0;font-size:15px}
+
+/* offre */
+.off .cards4{gap:0}
+.oc{position:relative;display:flex;flex-direction:column;text-decoration:none;min-width:0}
+.oc .ph{aspect-ratio:4/5;overflow:hidden}
+.oc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.oc:hover .ph img{transform:scale(1.04)}
+.oc .band{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px}
+.oc .band .m{font-size:clamp(34px,3.4vw,50px)}
+.oc .band p{margin:0;font-size:15px;flex:1}
+@media (prefers-reduced-motion:reduce){.oc .ph img{transition:none}}
+
+/* producteurs */
+.prod{background:var(--blanc)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-top:40px}
+.pc{scroll-snap-align:start;background:var(--creme);display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pc .bd{background:var(--rouge);color:var(--blanc);padding:10px 14px}
+.pc .bd h3{margin:0;font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:17px}
+.pc .bd p{margin:2px 0 0;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.pc .aime{margin:0;padding:14px;font-family:var(--f-m);color:var(--rouge);font-size:21px;line-height:1.05;flex:1}
+.pc a.more{margin:0 14px 16px;align-self:flex-start;font-size:12px}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+
+/* clients */
+.cli{background:var(--creme);border-top:2px solid var(--encre)}
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.logos div{border:2px solid var(--encre);height:110px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-t);text-transform:uppercase;font-size:15px;padding:10px;background:var(--blanc)}
+.logos div.tbd{border-style:dashed;border-color:var(--rouge);color:var(--rouge);background:transparent;font-size:12px}
+.logos div{height:140px;padding:14px}
+.logos img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.logos a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+
+/* gars */
+.gars{background:var(--rouge);color:var(--creme)}
+.gars .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:center}
+.vid{position:relative;aspect-ratio:9/16;background:var(--encre);border:3px solid var(--creme)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.ct{border:2px solid var(--creme);padding:18px;display:flex;flex-direction:column;gap:10px}
+.ct h3{margin:0;font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:20px}
+.ct p{margin:0;font-size:14px}
+.ct .btn{background:var(--creme);color:var(--rouge);border-color:var(--creme);align-self:flex-start;font-size:13px;padding:11px 16px}
+
+/* formulaire */
+.form{background:var(--creme)}
+.form .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.form .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-family:var(--f-t);text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+input,select{font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--encre);background:var(--blanc);color:var(--encre);border-radius:0;width:100%}
+.chk{flex-direction:row;align-items:flex-start;gap:10px;font-size:14px}
+.chk input{width:20px;height:20px;padding:0;flex:none;margin-top:2px}
+.err{color:var(--rouge);font-size:13px;min-height:0}
+.ok{grid-column:1/-1;background:var(--sapin);color:var(--citron);padding:20px;font-family:var(--f-t);text-transform:uppercase}
+
+/* blog */
+.blog{background:var(--blanc)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.post .lab{color:var(--rouge);margin-top:14px}
+.post h3{font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:19px;line-height:1.15;margin:8px 0}
+.post p{margin:0;font-size:15px}
+
+
+/* bouton sticker (D.A. Liqid) */
+.prix{padding-block:34px;background:var(--creme)}
+.sticker{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;text-decoration:none;background:var(--ambre);color:var(--encre);border:3px solid var(--encre);box-shadow:6px 6px 0 var(--encre);padding:14px 22px;transform:rotate(-1.2deg);transition:transform .15s,box-shadow .15s}
+.sticker .q{font-family:var(--f-m);font-size:clamp(28px,3vw,40px);line-height:1;color:var(--rouge)}
+.sticker .a{font-family:var(--f-t);text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.sticker .a b{font-weight:400;border-bottom:2px solid currentColor}
+.sticker:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:9px 9px 0 var(--encre)}
+.sticker:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--encre)}
+@media (prefers-reduced-motion:reduce){.sticker{transition:none}}
+/* bonhommes */
+.perso{display:block;height:auto;pointer-events:none}
+.form .titre{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.form .titre .perso{width:clamp(70px,9vw,120px);margin-bottom:-6px}
+.gars .grid>div:last-child{position:relative}
+.gars .perso{position:absolute;right:0;top:-10px;width:clamp(90px,11vw,150px)}
+@media (max-width:760px){.gars .perso{position:static;width:90px;margin:0 0 10px auto}}
+.ok{display:flex;align-items:center;gap:18px}
+.ok img{width:70px;height:auto;flex:none}
+
+/* footer */
+footer{background:var(--encre);color:var(--creme);position:relative;overflow:hidden}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:64px 40px}
+footer h4{margin:0 0 12px;font-family:var(--f-t);font-weight:400;text-transform:uppercase;font-size:13px;color:var(--citron);letter-spacing:.06em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--citron)}
+.evin{border-top:1px solid #fce4a855;padding-block:22px;font-weight:700;font-size:15px}
+.credit{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid #fce4a833;padding-block:16px 26px;font-size:13px;color:#fce4a8b3}
+.credit a b{color:var(--citron);font-family:var(--f-m);font-weight:400;font-size:17px;letter-spacing:.02em}
+.credit a:hover b{text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{border:2px solid var(--creme);width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.soc a:hover{border-color:var(--citron)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+
+/* gate */
+.gate{position:fixed;inset:0;z-index:50;background:#1d1d1be6;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate .box{background:var(--creme);max-width:440px;width:100%;padding:36px 30px;text-align:center;border:3px solid var(--rouge)}
+.gate .m{color:var(--rouge);font-size:44px}
+.gate .acts{display:flex;flex-direction:column;gap:10px;margin:26px 0 18px}
+.gate small{font-size:12px;display:block}
+.gate[hidden]{display:none}
+
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--creme);flex-direction:column;align-items:flex-start;gap:4px;padding:14px var(--gutr) 20px var(--gut);border-bottom:2px solid var(--encre)}
+  .menu.show{display:flex}
+  .sub{position:static;border:0;padding:0 0 0 14px;margin:0;background:transparent;display:block}
+  .burger{display:block}
+  .nav .cta{display:none}
+  .cards4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .liv .grid,.gars .grid,.form .grid{grid-template-columns:minmax(0,1fr)}
+  .liv .velo{aspect-ratio:4/3}
+  .gars .vid{max-width:340px}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .posts{grid-template-columns:minmax(0,1fr)}
+  footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .sec{padding-block:56px}
+  .args{grid-template-columns:minmax(0,1fr)}
+  .contacts{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards4.cibles{grid-template-columns:minmax(0,1fr)}
+  .cible img{aspect-ratio:4/3}
+  footer .grid{grid-template-columns:minmax(0,1fr)}
+  .nav .logo img{height:38px}
+  .oc .band{padding:14px}
+  .oc .band .m{font-size:clamp(24px,7vw,34px)}
+}
+</style>
+
+<div class="proto">Maquette Babines · textes du doc de contenu, polices de remplacement, photos provisoires pour les producteurs</div>
+
+<header class="top">
+  <div class="g"><div class="w nav">
+    <a class="logo" href="index.html" aria-label="Liqid, accueil"><img src="assets/img/logo-rouge.png" alt="Liqid, Local Quality Distrib."></a>
+    <ul class="menu" id="menu">
+      <li id="offre"><button type="button" aria-expanded="false" aria-controls="sub-offre" id="offre-btn">L'offre ▾</button>
+        <ul class="sub" id="sub-offre"><li><a href="offre.html#tout">Toute l'offre</a></li><li><a href="offre.html#vins">Vins</a></li><li><a href="offre.html#bieres">Bières</a></li><li><a href="offre.html#softs">Softs</a></li><li><a href="offre.html#spiritueux">Spiritueux</a></li></ul></li>
+      <li><a href="producteurs.html">Nos producteurs</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="gars.html">Les gars de Liqid</a></li>
+      <li><a href="index.html#tournee">La tournée</a></li>
+    </ul>
+    <a class="btn cta" href="index.html#catalogue">Catalogue</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div></div>
+</header>
+
+<main id="top">
+<section class="phead g"><div class="w">
+  <div><p class="lab" style="color:var(--rouge)">Nos producteurs</p>
+  <h1 class="m">CEUX QUi FONT<br>LES PÉPiTES.</h1>
+  <p class="lead">Du Luberon à la Côte Bleue, de la Camargue au Larzac : des vignerons, des brasseurs et des artisans indépendants, choisis un par un. Pour chacun, on te dit pourquoi on l'aime.</p></div>
+  <img class="perso" src="assets/img/perso/perso-decapsule.png" alt="" width="422" height="560">
+</div></section>
+<section class="sec g" style="background:var(--creme)"><div class="w">
+  <div class="chips" role="group" aria-label="Filtrer les producteurs" id="chips"></div>
+  <div class="murp" id="murp"></div>
+</div></section>
+<section class="sud sec g"><div class="w" style="display:flex;justify-content:space-between;gap:30px;align-items:center;flex-wrap:wrap">
+  <h2 class="m" style="max-width:16ch">TOUT ÇA DANS LA MÊME COMMANDE.</h2>
+  <a class="sticker" href="index.html#catalogue"><span class="q">LES PRiX ?</span><span class="a">Dans le catalogue. <b>Je le reçois →</b></span></a>
+</div></section>
+</main>
+
+<footer>
+  <div class="g"><div class="w grid">
+    <div>
+      <img src="assets/img/logo-blanc.png" alt="Liqid" style="height:60px;width:auto">
+      <p style="margin:16px 0 0;font-family:var(--f-m);font-size:24px;color:var(--ambre)">DE LA SOURCE AU COMPTOiR.</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/liqid.distrib/" aria-label="Instagram de Liqid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1zM12 2C9.3 2 8.9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg></a>
+        <a href="#" aria-label="Facebook de Liqid (lien à fournir)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>L'offre</h4><ul><li><a href="offre.html#vins">Vins</a></li><li><a href="offre.html#bieres">Bières</a></li><li><a href="offre.html#softs">Softs</a></li><li><a href="offre.html#spiritueux">Spiritueux</a></li><li><a href="producteurs.html">Nos producteurs</a></li></ul></div>
+    <div><h4>Liqid</h4><ul><li><a href="livraison.html">Livraison</a></li><li><a href="gars.html">Les gars de Liqid</a></li><li><a href="index.html#tournee">La tournée</a></li><li><a href="#livraison">FAQ</a></li><li><button type="button" id="show-gate" style="background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer;text-decoration:underline">Voir le filtre +18 ans</button></li></ul></div>
+    <div><h4>Contact</h4><ul><li>nans@liqid-service.com</li><li><a href="#">Mentions légales</a></li><li><a href="#">Confidentialité</a></li></ul></div>
+  </div>
+  <div class="w"><p class="evin">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <div class="credit"><span>© 2026 Liqid · Local Quality Distrib'</span><a href="https://www.instagram.com/babines.agency/" target="_blank" rel="noopener">Site imaginé et créé par <b>Babines</b></a></div></div></div>
+</footer>
+
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-q">
+  <div class="box">
+    <img src="assets/img/logo-rouge.png" alt="Liqid" style="height:54px;width:auto;margin:0 auto 18px">
+    <p class="m" id="gate-q">T'AS L'ÂGE D'ÊTRE AU COMPTOiR ?</p>
+    <div class="acts"><button class="btn" type="button" id="gate-yes">Oui, je suis majeur</button><button class="btn s" type="button" id="gate-no" style="color:var(--rouge)">Non, je repasse plus tard</button></div>
+    <small>L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</small>
+  </div>
+</div>
+
+<script src="assets/data/references.js"></script>
+<script>
+(function(){
+  var L=window.LIQID, U={vins:'Vignerons',bieres:'Brasseurs',softs:'Softs',spiritueux:'Spiritueux'};
+  var esc=function(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var chips=document.getElementById('chips'), mur=document.getElementById('murp'), cur='tout';
+  var cats=[['tout','Tous']].concat(Object.keys(U).map(function(k){return[k,U[k]];}));
+  chips.innerHTML=cats.map(function(c){return '<button type="button" class="chip" data-u="'+c[0]+'" aria-pressed="'+(c[0]===cur)+'">'+c[1]+'</button>';}).join('');
+  function card(p){
+    var mine=L.REFERENCES.filter(function(r){return r.producteur===p.id&&r.photo;}).slice(0,6);
+    var bt=mine.length?'<div class="bottles" aria-hidden="true">'+mine.map(function(r){return '<img src="'+r.photo+'" alt="" loading="lazy"'+(r.photoPos?' style="object-position:'+r.photoPos+'"':'')+'>';}).join('')+'</div>':'';
+    var tag=p.univers.map(function(u){return U[u];}).join(' · ');
+    var links='';
+    if(p.site)links+='<a href="'+esc(p.site)+'" target="_blank" rel="noopener">Site ↗</a>';
+    if(p.insta)links+='<a href="https://www.instagram.com/'+esc(p.insta)+'/" target="_blank" rel="noopener">Instagram ↗</a>';
+    links+='<a class="cuv" href="offre.html#p-'+p.id+'">Voir ses cuvées →</a>';
+    var photo=p.img?'<div class="ph"><img src="assets/img/'+esc(p.img)+'" alt="'+esc(p.nom)+'" loading="lazy"><span class="tag">'+tag+'</span>'+bt+'</div>':'';
+    var aime=p.aime?'<p class="aime"><small>Chez Liqid on l\'aime</small>'+esc(p.aime.replace(/^Chez Liqid on aime [^ ]+ /,'').replace(/^./,function(c){return c.toUpperCase();}))+'</p>':'';
+    return '<article class="pcard'+(p.img?'':' petit')+'" id="'+p.id+'" data-u="'+p.univers.join(' ')+'">'+photo+'<div class="bd"><p class="reg">'+esc(p.region||tag)+'</p><h2>'+esc(p.nom)+'</h2>'+aime+'</div><div class="links">'+links+'</div></article>';
+  }
+  function render(){
+    mur.innerHTML=L.PRODUCTEURS.filter(function(p){return cur==='tout'||p.univers.indexOf(cur)>-1;}).map(card).join('');
+    [].forEach.call(chips.children,function(b){b.setAttribute('aria-pressed',b.dataset.u===cur);});
+  }
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.u;render();});
+  render();
+  if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)setTimeout(function(){el.scrollIntoView();el.style.outline='4px solid var(--ambre)';},50);}
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('burger'),menu=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=menu.classList.toggle('show');b.setAttribute('aria-expanded',o);});
+  var ob=document.getElementById('offre-btn'),ol=document.getElementById('offre');
+  ob.addEventListener('click',function(e){e.stopPropagation();var o=ol.classList.toggle('open');ob.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(){ol.classList.remove('open');ob.setAttribute('aria-expanded','false');});
+  var g=document.getElementById('gate'),sg=document.getElementById('show-gate');
+  if(sg){sg.addEventListener('click',function(){g.hidden=false;});document.getElementById('gate-yes').addEventListener('click',function(){g.hidden=true;});}
+})();
+</script>
+</body></html>
